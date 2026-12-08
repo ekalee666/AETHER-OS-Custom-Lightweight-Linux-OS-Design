@@ -1,0 +1,65 @@
+# ==============================================================================
+# 🌌 AetherOS - Swaylock Effects Lockscreen Configuration
+# Frosted Glass Aesthetic with Dual-Kawase Blur, Glowing Clock & Ring Indicators
+# Palette: Tokyo Night / Aether (#1a1b26, #7aa2f7, #bb9af7)
+# ==============================================================================
+
+# ----------------- Visual Blur & Screenshot Effects -----------------
+# Capture current screen content dynamically
+screenshots
+
+# Multi-pass frosted glass blur (Dual-Kawase style effect)
+effect-blur=8x5
+
+# Edge vignette to focus lighting and add ambient depth
+effect-vignette=0.5:0.5
+
+# Smooth fade-in transition
+fade-in=0.2
+
+# Grace period (seconds before enforcing password lock)
+grace=2
+grace-no-mouse
+
+# ----------------- Glowing Ambient Clock -----------------
+# Enable integrated clock inside the frosted indicator
+clock
+timestr=%H:%M
+datestr=%A, %B %d
+font=Inter Display
+
+# ----------------- Ring Indicator Geometry -----------------
+indicator
+indicator-radius=120
+indicator-thickness=10
+indicator-idle-visible
+
+# ----------------- Ring Indicators & Palette -----------------
+# Idle & Typing States (Translucent Tokyo Night base with glowing Aether blue ring)
+inside-color=1a1b26b3
+ring-color=7aa2f7cc
+key-hl-color=bb9af7ff
+bs-hl-color=f7768eff
+separator-color=00000000
+line-color=00000000
+text-color=c0caf5ff
+
+# Verification State (Luminous Aether purple indicator glow)
+inside-ver-color=24283bcc
+ring-ver-color=bb9af7ff
+text-ver-color=bb9af7ff
+
+# Wrong Password State (Tokyo Night red indicator alert)
+inside-wrong-color=2d202abb
+ring-wrong-color=f7768eff
+text-wrong-color=f7768eff
+
+# Input Cleared State (Tokyo Night cyan indicator pulse)
+inside-clear-color=1a1b26b3
+ring-clear-color=7dcfffff
+text-clear-color=7dcfffff
+
+# Caps-Lock Active State (Tokyo Night amber warning indicator)
+inside-caps-lock-color=1a1b26b3
+ring-caps-lock-color=e0af68ff
+text-caps-lock-color=e0af68ff

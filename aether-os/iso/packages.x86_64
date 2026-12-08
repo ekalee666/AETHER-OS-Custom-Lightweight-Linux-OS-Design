@@ -1,0 +1,76 @@
+# ==============================================================================
+# 🌌 AetherOS - Archiso Minimal Package Manifest
+# Optimized for Ultra-Low Memory & Hardware Acceleration
+# ==============================================================================
+
+# ----------------- Core System & Kernel -----------------
+base
+base-devel
+linux-zen
+linux-zen-headers
+linux-firmware
+intel-ucode
+amd-ucode
+sudo
+zsh
+git
+
+# ----------------- System Services & Networking -----------------
+systemd
+networkmanager
+network-manager-applet
+wireless_tools
+wpa_supplicant
+bluez
+bluez-utils
+polkit-kde-agent
+
+# ----------------- Graphics & Display Stack (Wayland) -----------------
+mesa
+vulkan-intel
+vulkan-radeon
+vulkan-nouveau
+hyprland
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+xorg-xwayland
+qt5-wayland
+qt6-wayland
+
+# ----------------- Audio Stack (PipeWire) -----------------
+pipewire
+pipewire-pulse
+pipewire-alsa
+pipewire-jack
+wireplumber
+pavucontrol
+
+# ----------------- AetherOS Desktop & Shell Components -----------------
+waybar
+swaync
+rofi-wayland
+kitty
+thunar
+thunar-archive-plugin
+swww
+brightnessctl
+wl-clipboard
+grim
+slurp
+swayidle
+swaylock
+
+# ----------------- Modern Fonts -----------------
+ttf-jetbrains-mono-nerd
+noto-fonts
+noto-fonts-emoji
+inter-font
+papirus-icon-theme
+
+# ----------------- File Systems & Compression -----------------
+btrfs-progs
+dosfstools
+e2fsprogs
+exfatprogs
+ntfs-3g
+zstd

@@ -1,0 +1,385 @@
+/* ==============================================================================
+   🌌 AetherOS - GTK 4.0 / Libadwaita Glassmorphism Master Theme
+   Tokyo Night / Aether Glass Colorway
+   Palette: Base (#1a1b26), Accent Blue (#7aa2f7), Accent Purple (#bb9af7)
+   ============================================================================== */
+
+/* --- 1. Libadwaita & GTK 4 Color Palette Definitions --- */
+@define-color window_bg_color rgba(26, 27, 38, 0.85);
+@define-color window_fg_color #c0caf5;
+@define-color view_bg_color rgba(26, 27, 38, 0.65);
+@define-color view_fg_color #c0caf5;
+
+@define-color headerbar_bg_color rgba(26, 27, 38, 0.88);
+@define-color headerbar_fg_color #c0caf5;
+@define-color headerbar_border_color rgba(255, 255, 255, 0.10);
+@define-color headerbar_backdrop_color rgba(26, 27, 38, 0.95);
+
+@define-color card_bg_color rgba(36, 40, 59, 0.60);
+@define-color card_fg_color #c0caf5;
+@define-color card_border_color rgba(255, 255, 255, 0.10);
+@define-color card_shade_color rgba(0, 0, 0, 0.35);
+
+@define-color popover_bg_color rgba(26, 27, 38, 0.94);
+@define-color popover_fg_color #c0caf5;
+@define-color popover_shade_color rgba(0, 0, 0, 0.45);
+
+@define-color dialog_bg_color rgba(26, 27, 38, 0.92);
+@define-color dialog_fg_color #c0caf5;
+
+@define-color accent_color #7aa2f7;
+@define-color accent_bg_color #7aa2f7;
+@define-color accent_fg_color #1a1b26;
+
+@define-color destructive_color #f7768e;
+@define-color destructive_bg_color #f7768e;
+@define-color destructive_fg_color #ffffff;
+
+@define-color success_color #9ece6a;
+@define-color success_bg_color #9ece6a;
+@define-color success_fg_color #1a1b26;
+
+@define-color warning_color #e0af68;
+@define-color warning_bg_color #e0af68;
+@define-color warning_fg_color #1a1b26;
+
+@define-color error_color #f7768e;
+@define-color error_bg_color #f7768e;
+@define-color error_fg_color #ffffff;
+
+@define-color shade_color rgba(0, 0, 0, 0.25);
+@define-color scrollbar_outline_color rgba(255, 255, 255, 0.10);
+
+/* --- 2. Base Typography & Window Dressing --- */
+* {
+  font-family: "Inter Display", "Inter", "JetBrains Mono Nerd Font", -apple-system, sans-serif;
+  font-size: 13px;
+  -gtk-secondary-caret-color: #bb9af7;
+}
+
+window,
+window.background {
+  background-color: @window_bg_color;
+  color: @window_fg_color;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.45);
+}
+
+window.csd {
+  border-radius: 14px;
+}
+
+dialog window,
+window.dialog {
+  background-color: @dialog_bg_color;
+  border-radius: 14px;
+}
+
+/* --- 3. Header Bar & Navigation --- */
+headerbar {
+  background-color: @headerbar_bg_color;
+  border-bottom: 1px solid @headerbar_border_color;
+  border-radius: 14px 14px 0 0;
+  padding: 6px 12px;
+  min-height: 44px;
+  color: @headerbar_fg_color;
+}
+
+headerbar .title {
+  font-weight: 700;
+  color: #c0caf5;
+}
+
+headerbar .subtitle {
+  font-size: 11px;
+  color: #787c99;
+}
+
+/* Window controls */
+headerbar windowhandle windowcontrols button {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  min-width: 22px;
+  min-height: 22px;
+  padding: 0;
+  margin: 0 3px;
+  color: #c0caf5;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+headerbar windowhandle windowcontrols button:hover {
+  background-color: rgba(122, 162, 247, 0.25);
+  border-color: rgba(122, 162, 247, 0.5);
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(122, 162, 247, 0.3);
+}
+
+headerbar windowhandle windowcontrols button.close:hover {
+  background-color: rgba(247, 118, 142, 0.35);
+  border-color: #f7768e;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(247, 118, 142, 0.4);
+}
+
+/* --- 4. Libadwaita Cards & Boxed Lists --- */
+.card,
+.boxed-list {
+  background-color: @card_bg_color;
+  border: 1px solid @card_border_color;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.boxed-list > row {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 10px 14px;
+  transition: background-color 0.2s ease;
+}
+
+.boxed-list > row:last-child {
+  border-bottom: none;
+}
+
+.boxed-list > row:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* --- 5. Buttons --- */
+button {
+  background-color: rgba(255, 255, 255, 0.07);
+  color: #c0caf5;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 9px;
+  padding: 6px 14px;
+  font-weight: 600;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+button:hover {
+  background-color: rgba(122, 162, 247, 0.18);
+  border-color: rgba(122, 162, 247, 0.45);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(122, 162, 247, 0.25);
+}
+
+button:active,
+button:checked {
+  background: linear-gradient(135deg, #7aa2f7, #bb9af7);
+  color: #1a1b26;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 2px 12px rgba(122, 162, 247, 0.4);
+}
+
+button:disabled {
+  background-color: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.04);
+  color: #565f89;
+}
+
+button.suggested-action {
+  background: linear-gradient(135deg, #7aa2f7, #bb9af7);
+  color: #1a1b26;
+  font-weight: 700;
+  border: none;
+  box-shadow: 0 4px 14px rgba(122, 162, 247, 0.35);
+}
+
+button.suggested-action:hover {
+  box-shadow: 0 4px 18px rgba(122, 162, 247, 0.55);
+  opacity: 0.95;
+}
+
+button.destructive-action {
+  background-color: rgba(247, 118, 142, 0.25);
+  border: 1px solid rgba(247, 118, 142, 0.5);
+  color: #f7768e;
+}
+
+button.destructive-action:hover {
+  background-color: rgba(247, 118, 142, 0.4);
+  box-shadow: 0 0 12px rgba(247, 118, 142, 0.35);
+  color: #ffffff;
+}
+
+/* Pill buttons */
+button.pill {
+  border-radius: 9999px;
+  padding: 6px 18px;
+}
+
+/* --- 6. Text Entries --- */
+entry {
+  background-color: rgba(26, 27, 38, 0.65);
+  color: #c0caf5;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+  padding: 7px 12px;
+  transition: all 0.25s ease;
+}
+
+entry:focus-within {
+  background-color: rgba(36, 40, 59, 0.85);
+  border-color: #7aa2f7;
+  box-shadow: 0 0 12px rgba(122, 162, 247, 0.35);
+  color: #ffffff;
+}
+
+entry selection {
+  background-color: rgba(122, 162, 247, 0.4);
+  color: #ffffff;
+}
+
+/* --- 7. Lists, Grids & Navigation Views --- */
+listview,
+columnview,
+list {
+  background-color: transparent;
+  color: #c0caf5;
+}
+
+listview > row,
+list > row {
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin: 2px 4px;
+  transition: all 0.2s ease;
+}
+
+listview > row:hover,
+list > row:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+listview > row:selected,
+list > row:selected {
+  background-color: rgba(122, 162, 247, 0.22);
+  color: #7aa2f7;
+  border-left: 3px solid #7aa2f7;
+}
+
+/* --- 8. Tabs & View Switchers --- */
+tabbar,
+tabbox {
+  background-color: rgba(26, 27, 38, 0.50);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+tabbar tab,
+tabbox tab {
+  color: #787c99;
+  padding: 6px 16px;
+  font-weight: 600;
+  border-radius: 8px 8px 0 0;
+  transition: all 0.2s ease;
+}
+
+tabbar tab:hover,
+tabbox tab:hover {
+  color: #c0caf5;
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+tabbar tab:checked,
+tabbox tab:checked {
+  color: #7aa2f7;
+  background-color: rgba(41, 46, 66, 0.65);
+  border-bottom: 2px solid #7aa2f7;
+}
+
+/* --- 9. Popovers & Menus --- */
+popover,
+popover.menu {
+  background-color: @popover_bg_color;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+  padding: 6px;
+  color: #c0caf5;
+}
+
+popover.menu button.model {
+  border-radius: 7px;
+  padding: 6px 12px;
+  margin: 2px 0;
+  border: none;
+  background-color: transparent;
+  color: #c0caf5;
+  transition: all 0.2s ease;
+}
+
+popover.menu button.model:hover {
+  background-color: rgba(122, 162, 247, 0.22);
+  color: #7aa2f7;
+}
+
+/* --- 10. Scrollbars --- */
+scrollbar {
+  background-color: transparent;
+}
+
+scrollbar slider {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  min-width: 6px;
+  min-height: 6px;
+  margin: 3px;
+  transition: all 0.2s ease;
+}
+
+scrollbar slider:hover {
+  background-color: rgba(122, 162, 247, 0.55);
+}
+
+/* --- 11. Switches, Scales & Progress Bars --- */
+switch {
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 2px;
+  transition: all 0.25s ease;
+}
+
+switch:checked {
+  background: linear-gradient(135deg, #7aa2f7, #bb9af7);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+switch slider {
+  background-color: #c0caf5;
+  border-radius: 50%;
+  min-width: 18px;
+  min-height: 18px;
+}
+
+scale trough {
+  background-color: rgba(255, 255, 255, 0.10);
+  border-radius: 6px;
+  min-height: 6px;
+}
+
+scale highlight {
+  background: linear-gradient(90deg, #7aa2f7, #bb9af7);
+  border-radius: 6px;
+}
+
+scale slider {
+  background-color: #7aa2f7;
+  border: 2px solid #1a1b26;
+  border-radius: 50%;
+  min-width: 16px;
+  min-height: 16px;
+  box-shadow: 0 0 8px rgba(122, 162, 247, 0.5);
+}
+
+progressbar trough {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  min-height: 8px;
+}
+
+progressbar progress {
+  background: linear-gradient(90deg, #7aa2f7, #bb9af7);
+  border-radius: 8px;
+}

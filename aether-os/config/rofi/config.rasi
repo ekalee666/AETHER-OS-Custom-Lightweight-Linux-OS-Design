@@ -1,0 +1,100 @@
+/**
+ * 🌌 AetherOS - Spotlight-Style Rofi Launcher
+ * Modern Frosted Glass Aesthetic
+ **/
+
+configuration {
+    modi:                       "drun,run,filebrowser";
+    show-icons:                 true;
+    display-drun:               "  Search Apps";
+    display-run:                "  Run";
+    display-filebrowser:        "  Files";
+    drun-display-format:        "{name}";
+    font:                        "Inter Display 11";
+}
+
+* {
+    bg-col:         rgba(26, 27, 38, 0.75);
+    bg-col-light:   rgba(41, 46, 66, 0.65);
+    border-col:     rgba(122, 162, 247, 0.35);
+    selected-col:   rgba(122, 162, 247, 0.25);
+    blue:           #7aa2f7;
+    fg-col:         #c0caf5;
+    fg-col2:        #565f89;
+    grey:           #24283b;
+
+    background-color: transparent;
+    text-color:       @fg-col;
+    margin:           0;
+    padding:          0;
+}
+
+window {
+    width:            640px;
+    border-radius:    18px;
+    border:           1px solid @border-col;
+    background-color: @bg-col;
+    padding:          16px;
+    location:         center;
+    anchor:           center;
+}
+
+mainbox {
+    children:         [ inputbar, listview ];
+    spacing:          14px;
+}
+
+inputbar {
+    children:         [ prompt, entry ];
+    background-color: @bg-col-light;
+    border-radius:    12px;
+    border:           1px solid rgba(255, 255, 255, 0.08);
+    padding:          10px 14px;
+    spacing:          10px;
+}
+
+prompt {
+    text-color:       @blue;
+    font-weight:      bold;
+}
+
+entry {
+    placeholder:      "Type to search...";
+    placeholder-color:@fg-col2;
+    text-color:       @fg-col;
+}
+
+listview {
+    lines:            7;
+    columns:          1;
+    cycle:            true;
+    scrollbar:        false;
+    spacing:          6px;
+}
+
+element {
+    orientation:      horizontal;
+    border-radius:    10px;
+    padding:          8px 12px;
+    spacing:          12px;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color:       @fg-col;
+}
+
+element selected.normal {
+    background-color: @selected-col;
+    border:           1px solid @blue;
+    text-color:       #ffffff;
+}
+
+element-icon {
+    size:             26px;
+}
+
+element-text {
+    vertical-align:   0.5;
+    font-weight:      500;
+}

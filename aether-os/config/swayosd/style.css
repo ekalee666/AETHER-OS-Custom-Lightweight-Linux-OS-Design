@@ -1,0 +1,132 @@
+/* ==============================================================================
+   🌌 AetherOS - SwayOSD Frosted Glass Pill Styling
+   Matching the AetherOS Glassmorphism design system (Tokyo Night palette)
+   ============================================================================== */
+
+/* ---- Global Resets ---- */
+* {
+    all: unset;
+    font-family: "Inter Display", "JetBrains Mono Nerd Font", -apple-system, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #c0caf5;
+}
+
+/* ==============================================================================
+   OSD Window — Frosted Glass Pill Container
+   ============================================================================== */
+window#osd {
+    /* Translucent Tokyo Night surface */
+    background: rgba(26, 27, 38, 0.72);
+
+    /* Pill-shaped rounded edges */
+    border-radius: 999px;
+
+    /* Subtle luminous glass border */
+    border: 1px solid rgba(255, 255, 255, 0.11);
+
+    /* Soft ambient shadow for depth */
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+
+    /* Inner padding — compact pill feel */
+    padding: 10px 20px;
+
+    /* Smooth entrance animation via opacity/scale is handled by GTK layer shell */
+}
+
+/* ==============================================================================
+   Inner Box — Icon + Bar Layout
+   ============================================================================== */
+window#osd box {
+    margin: 0;
+    padding: 0;
+    spacing: 10px;
+}
+
+/* ==============================================================================
+   Icon / Image — Volume & Brightness Symbols
+   ============================================================================== */
+window#osd image {
+    color: #7aa2f7;
+    -gtk-icon-size: 20px;
+    min-width: 20px;
+    min-height: 20px;
+    margin-right: 4px;
+    /* Soft icon glow matching active blue accent */
+    -gtk-icon-shadow: 0 0 8px rgba(122, 162, 247, 0.5);
+}
+
+/* Muted / Disabled state — dim the icon */
+window#osd image.muted,
+window#osd image.disabled {
+    color: #565f89;
+    -gtk-icon-shadow: none;
+}
+
+/* ==============================================================================
+   Text Label — Percentage / Status Text
+   ============================================================================== */
+window#osd label {
+    color: #c0caf5;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    margin-left: 2px;
+}
+
+/* ==============================================================================
+   Progress Bar Container
+   ============================================================================== */
+window#osd progressbar {
+    min-height: 6px;
+    min-width: 150px;
+}
+
+/* Background track — dark frosted trough */
+window#osd progressbar trough {
+    background: rgba(255, 255, 255, 0.10);
+    border-radius: 999px;
+    min-height: 6px;
+    min-width: 150px;
+    border: none;
+}
+
+/* Filled level bar — luminous blue-to-violet gradient glow */
+window#osd progressbar progress {
+    background: linear-gradient(90deg, #7aa2f7 0%, #bb9af7 100%);
+    border-radius: 999px;
+    min-height: 6px;
+
+    /* Glowing level bar — matching AetherOS active border style */
+    box-shadow:
+        0 0 8px rgba(122, 162, 247, 0.55),
+        0 0 2px rgba(187, 154, 247, 0.4);
+}
+
+/* Overshoot — when volume goes above 100% */
+window#osd progressbar progress.osd {
+    background: linear-gradient(90deg, #bb9af7 0%, #f7768e 100%);
+    box-shadow:
+        0 0 10px rgba(247, 118, 142, 0.5),
+        0 0 3px rgba(187, 154, 247, 0.4);
+}
+
+/* ==============================================================================
+   Muted State — Desaturate the bar when audio is muted
+   ============================================================================== */
+window#osd.muted progressbar progress {
+    background: rgba(86, 95, 137, 0.6);
+    box-shadow: none;
+}
+
+/* ==============================================================================
+   Brightness — Warm golden tint for screen backlight OSD
+   ============================================================================== */
+window#osd.brightness progressbar progress {
+    background: linear-gradient(90deg, #e0af68 0%, #ff9e64 100%);
+    box-shadow:
+        0 0 8px rgba(224, 175, 104, 0.55),
+        0 0 2px rgba(255, 158, 100, 0.4);
+}

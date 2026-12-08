@@ -1,0 +1,148 @@
+/* ==============================================================================
+   🌌 AetherOS - Waybar Glassmorphism Styling
+   ============================================================================== */
+
+* {
+    font-family: "Inter Display", "JetBrains Mono Nerd Font", -apple-system, Roboto, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: #c0caf5;
+}
+
+/* Glass Pill Base Structure */
+#custom-launcher,
+#workspaces,
+#window,
+#clock,
+#pulseaudio,
+#network,
+#bluetooth,
+#battery,
+#custom-controlcenter {
+    background: rgba(26, 27, 38, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 4px 14px;
+    margin: 2px 3px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hover highlights */
+#custom-launcher:hover,
+#clock:hover,
+#pulseaudio:hover,
+#network:hover,
+#bluetooth:hover,
+#battery:hover,
+#custom-controlcenter:hover {
+    background: rgba(41, 46, 66, 0.85);
+    border: 1px solid rgba(122, 162, 247, 0.5);
+    box-shadow: 0 0 12px rgba(122, 162, 247, 0.3);
+}
+
+/* Launcher Logo */
+#custom-launcher {
+    font-size: 16px;
+    color: #7aa2f7;
+    padding-left: 14px;
+    padding-right: 14px;
+}
+
+/* Workspaces Pill */
+#workspaces {
+    padding: 2px 6px;
+}
+
+#workspaces button {
+    padding: 2px 8px;
+    color: #565f89;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+}
+
+#workspaces button:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #c0caf5;
+}
+
+#workspaces button.active {
+    color: #7aa2f7;
+    background: rgba(122, 162, 247, 0.18);
+    box-shadow: 0 0 8px rgba(122, 162, 247, 0.25);
+}
+
+#workspaces button.urgent {
+    color: #f7768e;
+    background: rgba(247, 118, 142, 0.2);
+}
+
+/* Window Title */
+#window {
+    color: #7dcfff;
+    font-weight: 500;
+}
+
+/* Clock / Calendar in the center */
+#clock {
+    color: #e0af68;
+    letter-spacing: 0.3px;
+}
+
+/* Audio */
+#pulseaudio {
+    color: #9ece6a;
+}
+#pulseaudio.muted {
+    color: #565f89;
+}
+
+/* Network */
+#network {
+    color: #7dcfff;
+}
+#network.disconnected {
+    color: #f7768e;
+}
+
+/* Bluetooth */
+#bluetooth {
+    color: #bb9af7;
+}
+
+/* Battery */
+#battery {
+    color: #2ac3de;
+}
+#battery.charging {
+    color: #9ece6a;
+}
+#battery.warning:not(.charging) {
+    color: #e0af68;
+}
+#battery.critical:not(.charging) {
+    color: #f7768e;
+    animation: blink 0.75s infinite alternate;
+}
+
+/* Control Center Icon */
+#custom-controlcenter {
+    color: #bb9af7;
+    font-size: 14px;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+@keyframes blink {
+    to {
+        background-color: rgba(247, 118, 142, 0.4);
+        color: #ffffff;
+    }
+}

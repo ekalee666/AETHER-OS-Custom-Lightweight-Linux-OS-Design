@@ -1,0 +1,51 @@
+# ==============================================================================
+# 🌌 AetherOS - Calamares Branding Descriptor
+# ==============================================================================
+# Branding metadata, visual presentation options, product URLs, and stylesheet
+# theme integration for AetherOS.
+# ==============================================================================
+
+---
+componentName: aether
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 960px, 620px
+windowPlacement: center
+
+sidebar: widget
+navigation: widget
+
+# Product Metadata and External Links
+strings:
+    productName:         "AetherOS"
+    version:             "2026.1"
+    shortVersion:        "2026.1"
+    versionedName:       "AetherOS 2026.1 LTS 'Ethereal'"
+    shortVersionedName:  "AetherOS 2026.1"
+    bootloaderEntryName: "AetherOS"
+    productUrl:          "https://github.com/aether-os/aether-os"
+    supportUrl:          "https://github.com/aether-os/aether-os/issues"
+    knownIssuesUrl:      "https://github.com/aether-os/aether-os/issues"
+    releaseNotesUrl:     "https://github.com/aether-os/aether-os/releases"
+    donateUrl:           "https://github.com/aether-os/aether-os"
+
+# Graphic Branding Assets
+images:
+    productLogo:         "aether-logo.png"
+    productIcon:         "aether-icon.png"
+    productWelcome:      "welcome.png"
+
+# Installation Slideshow
+slideshow:               "show.qml"
+slideshowAPI:            2
+
+# Theme and Visual Styling
+style:
+    sidebar: widget
+    navigation: widget
+    stylesheet: "stylesheet.qss"
+    sidebarText: "#c0caf5"
+    sidebarBackground: "#16161e"
+    sidebarTextSelect: "#7aa2f7"
+    sidebarTextHighlight: "#bb9af7"
